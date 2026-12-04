@@ -1,0 +1,12 @@
+{
+  "name": "docker-sample",
+  "version": "1.0.0",
+  "description": "Docker sample application",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

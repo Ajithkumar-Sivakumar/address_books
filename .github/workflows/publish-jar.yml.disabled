@@ -16,7 +16,7 @@
 #   build:
 #     runs-on: ubuntu-latest # Use a GitHub-hosted Linux runner.
 #     steps:
-#       # Download the repository source at the commit that triggered this run.
+#       # Download the repository source at the commit that triggered the run.
 #       - uses: actions/checkout@v4
 
 #       # Install Java 21 and cache Maven dependencies to speed up future runs.
@@ -24,7 +24,7 @@
 #         with:
 #           distribution: temurin # Use the Eclipse Temurin Java distribution.
 #           java-version: "21" # This project requires Java 21.
-#           cache: maven # Reuse downloaded Maven dependencies.
+#           cache: maven # Reuse downloaded dependencies.
 
 #       # Compile the application, run tests, create the JAR, and enforce JaCoCo coverage rules.
 #       - name: Build, Test and check coverage
