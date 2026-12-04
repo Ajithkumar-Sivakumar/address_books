@@ -434,7 +434,7 @@ Each published version is the triggering commit's full SHA. Successful Actions r
 
 ### Docker Hub publishing
 
-The workflow in `.github/workflows/publish-docker.yml` runs tests and builds the app image from `docker/Dockerfile` only when code is pushed to `main`. Each successful run publishes the image with a `sha-` tag containing the full commit ID, so every commit has a unique image tag.
+The workflow in `.github/workflows/publish-docker.yml` runs tests and builds the app image from `docker/Dockerfile` only when code is pushed to `main`. It publishes the image as `ajithkumar13/address-book:latest`; each successful push updates that tag to the newest image.
 
 Add these GitHub Actions secrets at **GitHub repository → Settings → Secrets and variables → Actions**:
 
@@ -443,4 +443,4 @@ Add these GitHub Actions secrets at **GitHub repository → Settings → Secrets
 | `DOCKERHUB_USERNAME` | `ajithkumar13` |
 | `DOCKERHUB_TOKEN` | A Docker Hub access token with permission to push images |
 
-Create the `address-book` repository under the `ajithkumar13` Docker Hub account before the first publish. Each image is published as `ajithkumar13/address-book:sha-<full-commit-id>`.
+Create the `address-book` repository under the `ajithkumar13` Docker Hub account before the first publish. Pull the newest image with `docker pull ajithkumar13/address-book:latest`. Older SHA tags already in Docker Hub are not automatically deleted.
