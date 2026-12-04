@@ -408,7 +408,7 @@ Remove the locally built images when they are no longer needed:
 docker image rm addressbook-app:1.0 addressbook-db:1.0
 ```
 
-## 16. GitHub Actions: test, coverage, and Cloudsmith publishing
+## 16. GitHub Actions: test, coverage, and package publishing
 
 The workflow in `.github/workflows/publish-jar.yml`:
 
@@ -431,3 +431,16 @@ The workflow uses these GitHub Actions settings:
 Add or update these at **GitHub repository → Settings → Secrets and variables → Actions**. The API key is supplied to Cloudsmith's official GitHub Action and is not stored in the repository. Do not use or commit your account password.
 
 Each published version is the triggering commit's full SHA. Successful Actions runs include the version and a clickable Cloudsmith repository link in the run summary. The JaCoCo HTML report is generated at `target/site/jacoco/`.
+
+### Docker Hub publishing
+
+The workflow in `.github/workflows/publish-docker.yml` runs tests and builds the app image from `docker/Dockerfile` only when code is pushed to `main`. Each successful run publishes the image with a `sha-` tag containing the full commit ID, so every commit has a unique image tag.
+
+Add these GitHub Actions secrets at **GitHub repository → Settings → Secrets and variables → Actions**:
+
+| Name | Value |
+|---|---|
+| `DOCKERHUB_USERNAME` | `ajithkumar13` |
+| `DOCKERHUB_TOKEN` | A Docker Hub access token with permission to push images |
+
+Create the `address-book` repository under the `ajithkumar13` Docker Hub account before the first publish. Each image is published as `ajithkumar13/address-book:sha-<full-commit-id>`.
