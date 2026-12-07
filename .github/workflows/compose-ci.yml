@@ -47,6 +47,27 @@ jobs:
             http://127.0.0.1:8080/actuator/health/readiness
           curl --fail http://127.0.0.1:8080/api/contacts
 
+      - name: Create contact through the app
+        run: |
+          curl --fail --silent --show-error \
+            --request POST http://127.0.0.1:8080/api/contacts \
+            --header 'Content-Type: application/json' \
+            --data '{"firstName":"Compose","lastName":"CI Test","email":"compose.ci@example.com","phoneNumber":"+1 555 0100"}'
+
+      - name: Verify contact in PostgreSQL
+        run: |
+          set -eu
+          actual="$(docker compose exec -T addressbook-db \
+            psql --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" \
+            --no-align --tuples-only --field-separator='|' \
+            --command="SELECT first_name, last_name, email, phone_number FROM contacts WHERE email = 'compose.ci@example.com';")"
+          expected="Compose|CI Test|compose.ci@example.com|+1 555 0100"
+          if [ "$actual" != "$expected" ]; then
+            printf 'Expected database row: %s\nActual database row: %s\n' "$expected" "$actual" >&2
+            exit 1
+          fi
+          printf 'Verified database row:\n%s\n' "$actual"
+
       # - name: Stop services
         # if: always()
       #   run: docker compose down --volumes

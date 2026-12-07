@@ -466,4 +466,4 @@ Add these GitHub Actions secrets at **GitHub repository → Settings → Secrets
 
 Create the `address-book` repository under the `ajithkumar13` Docker Hub account before the first publish. Pull the newest image with `docker pull ajithkumar13/address-book:latest`. Older SHA tags already in Docker Hub are not automatically deleted.
 
-The workflow in `.github/workflows/compose-ci.yml` runs Maven verification, pulls the images used by `compose.yaml`, starts both services, and smoke-tests the health and contacts endpoints.
+The workflow in `.github/workflows/compose-ci.yml` runs Maven verification, pulls the images used by `compose.yaml`, starts both services, creates a synthetic contact through the app API, and queries PostgreSQL to verify and print its first name, last name, email, and phone number.
