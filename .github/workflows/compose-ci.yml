@@ -68,6 +68,6 @@ jobs:
           fi
           printf 'Verified database row:\n%s\n' "$actual"
 
-      # - name: Stop services
-        # if: always()
-      #   run: docker compose down --volumes
+      - name: Stop services
+        if: always()
+        run: docker compose down --volumes
