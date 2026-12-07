@@ -151,7 +151,22 @@ The integration tests use an in-memory H2 database, so they do not need PostgreS
 mvn test
 ```
 
-## 8. Build and run Docker containers without Compose
+## 8. Build and run Docker containers
+
+### Run with Docker Compose (recommended)
+
+Compose pulls the latest published address book image and the PostgreSQL 17 image from Docker Hub. Both currently run as AMD64 images; Docker Desktop on ARM-based laptops emulates that platform. Compose creates a private bridge network and persistent database volume, and runs the existing SQL initialization scripts on the database's first startup. From the project root:
+
+```bash
+cp .env.example .env
+# Edit .env and replace the example password with a local-only password.
+docker compose pull
+docker compose up -d --wait
+```
+
+Open [http://localhost:8080](http://localhost:8080). The app is bound to localhost; PostgreSQL is reachable by the app on the private Docker network and is not exposed on a host port. Use `docker compose ps` and `docker compose logs -f` to inspect the services. Stop the services with `docker compose down`; the named database volume is retained.
+
+### Run without Compose
 
 The app and database have separate Dockerfiles. Run these commands from the project root. Copy `.env.example` to `.env` and change the example password before starting the containers:
 
@@ -245,15 +260,15 @@ The database image loads the sample rows only when the data volume is initialize
 
 ## 9. Docker networking and persistent storage
 
-Create a dedicated bridge network named `addressbook-network` and a named volume `addressbook-data`. Containers use Docker DNS names on that network: the app connects to `addressbook-db`, not `localhost`. PostgreSQL data remains in the volume when containers are removed.
+Compose creates a dedicated bridge network named `addressbook-compose-network` and a named volume `addressbook-compose-data`. Containers use Docker DNS names on that network: the app connects to `addressbook-db`, not `localhost`. PostgreSQL data remains in the volume when containers are removed. The manual `docker run` instructions use `addressbook-network` and `addressbook-data`.
 
 List networks and inspect the app network:
 
 ```bash
 docker network ls
-docker network inspect addressbook-network
+docker network inspect addressbook-compose-network
 docker volume ls
-docker volume inspect addressbook-data
+docker volume inspect addressbook-compose-data
 ```
 
 ## 10. REST API
@@ -388,7 +403,13 @@ These scripts run automatically when the PostgreSQL data volume is created for t
 
 ## 15. Cleanup
 
-Stop and remove the containers and network while keeping database data:
+For the Compose setup, stop and remove the containers and network while keeping database data:
+
+```bash
+docker compose down
+```
+
+For containers started manually, stop and remove them and their network:
 
 ```bash
 docker stop addressbook-app addressbook-db
@@ -444,3 +465,5 @@ Add these GitHub Actions secrets at **GitHub repository → Settings → Secrets
 | `DOCKERHUB_TOKEN` | A Docker Hub access token with permission to push images |
 
 Create the `address-book` repository under the `ajithkumar13` Docker Hub account before the first publish. Pull the newest image with `docker pull ajithkumar13/address-book:latest`. Older SHA tags already in Docker Hub are not automatically deleted.
+
+The workflow in `.github/workflows/compose-ci.yml` runs Maven verification, pulls the images used by `compose.yaml`, starts both services, and smoke-tests the health and contacts endpoints.
