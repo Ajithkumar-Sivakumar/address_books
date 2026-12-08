@@ -52,7 +52,7 @@ jobs:
           curl --fail --silent --show-error \
             --request POST http://127.0.0.1:8080/api/contacts \
             --header 'Content-Type: application/json' \
-            --data '{"firstName":"Compose","lastName":"CI Test","email":"compose.ci@example.com","phoneNumber":"+1 555 0100"}'
+            --data '{"firstName":"Compose","lastName":"CI Test","email":"compose.ci@example.com","phoneNumber":"+1 555 01000"}'
 
       - name: Verify contact in PostgreSQL
         run: |
@@ -61,7 +61,8 @@ jobs:
             psql --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" \
             --no-align --tuples-only --field-separator='|' \
             --command="SELECT first_name, last_name, email, phone_number FROM contacts WHERE email = 'compose.ci@example.com';")"
-          expected="Compose|CI Test|compose.ci@example.com|+1 555 0100"
+          expected="Compose|CI Test|compose.ci@example.com|+1 555 01000"
+          printf 'Expected database row: %s\nActual database row: %s\n' "$expected" "$actual"
           if [ "$actual" != "$expected" ]; then
             printf 'Expected database row: %s\nActual database row: %s\n' "$expected" "$actual" >&2
             exit 1
