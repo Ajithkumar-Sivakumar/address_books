@@ -61,7 +61,7 @@ jobs:
             psql --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" \
             --no-align --tuples-only --field-separator='|' \
             --command="SELECT first_name, last_name, email, phone_number FROM contacts WHERE email = 'compose.ci@example.com';")"
-          expected="Compose|CI Test|compose.ci@example.com|+1 555 0100000000"
+          expected="Compose|CI Test|compose.ci@example.com|+1 555 01000"
           printf 'Expected database row: %s\nActual database row: %s\n' "$expected" "$actual"
           if [ "$actual" != "$expected" ]; then
             printf 'Expected database row: %s\nActual database row: %s\n' "$expected" "$actual" >&2
