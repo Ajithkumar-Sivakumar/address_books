@@ -4,3 +4,8 @@ target/
 .vscode/
 *.iml
 .DS_Store
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.pem

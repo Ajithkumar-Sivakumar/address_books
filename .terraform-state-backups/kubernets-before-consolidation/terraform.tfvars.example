@@ -1,0 +1,8 @@
+subscription_id = "c9a49954-d375-4b0c-a9ca-a0079d3edd4c"
+location        = "eastus"
+resource_group_name = "kube-rg"
+cluster_name    = "kube-demo"
+vm_size         = "Standard_B2s"
+
+# Find it with: curl -4 ifconfig.me
+admin_source_cidr = "YOUR_PUBLIC_IP/32"
