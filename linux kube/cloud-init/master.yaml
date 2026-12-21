@@ -8,6 +8,51 @@ packages:
   - gpg
   - conntrack
   - socat
+write_files:
+  - path: /usr/local/bin/install-calico.sh
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      set -e
+
+      curl -fsSL https://raw.githubusercontent.com/projectcalico/calico/v3.28.2/manifests/calico.yaml -o /tmp/calico.yaml
+
+      python3 - <<'PY'
+      from pathlib import Path
+
+      path = Path("/tmp/calico.yaml")
+      manifest = path.read_text()
+      needle = "            - name: CALICO_DISABLE_FILE_LOGGING\n"
+      vxlan_env = (
+          '            - name: CALICO_IPV4POOL_IPIPMODE\n'
+          '              value: "Never"\n'
+          '            - name: CALICO_IPV4POOL_VXLANMODE\n'
+          '              value: "Always"\n'
+      )
+      if "CALICO_IPV4POOL_VXLANMODE" not in manifest:
+          if needle not in manifest:
+              raise SystemExit("Calico daemonset environment section not found")
+          manifest = manifest.replace(needle, vxlan_env + needle, 1)
+      path.write_text(manifest)
+      PY
+
+      sudo -u azureuser kubectl apply -f /tmp/calico.yaml
+
+      for i in $(seq 1 60); do
+        if sudo -u azureuser kubectl get ippool default-ipv4-ippool >/dev/null 2>&1; then
+          break
+        fi
+        sleep 2
+      done
+
+      sudo -u azureuser kubectl patch ippool default-ipv4-ippool --type merge \
+        -p '{"spec":{"ipipMode":"Never","vxlanMode":"Always"}}'
+      sudo -u azureuser kubectl -n kube-system set env daemonset/calico-node \
+        CALICO_IPV4POOL_IPIP=Never \
+        CALICO_IPV4POOL_VXLAN=Always \
+        CALICO_IPV4POOL_IPIPMODE=Never \
+        CALICO_IPV4POOL_VXLANMODE=Always
+      sudo -u azureuser kubectl -n kube-system rollout restart daemonset/calico-node
 runcmd:
   - [ bash, -c, "swapoff -a; sed -ri '/\\s+swap\\s+/ s/^#?/#/' /etc/fstab" ]
   - [ bash, -c, "cat >/etc/modules-load.d/kubernetes.conf <<'EOF'\noverlay\nbr_netfilter\nEOF\nmodprobe overlay\nmodprobe br_netfilter" ]
@@ -17,5 +62,5 @@ runcmd:
   - [ bash, -c, "mkdir -p /etc/apt/keyrings; curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key | gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg; echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.31/deb/ /' >/etc/apt/sources.list.d/kubernetes.list; apt-get update; apt-get install -y kubelet kubeadm kubectl; apt-mark hold kubelet kubeadm kubectl" ]
   - [ bash, -c, "kubeadm init --apiserver-advertise-address=10.0.1.4 --pod-network-cidr=192.168.0.0/16" ]
   - [ bash, -c, "mkdir -p /home/azureuser/.kube; cp /etc/kubernetes/admin.conf /home/azureuser/.kube/config; chown azureuser:azureuser /home/azureuser/.kube/config" ]
-  - [ bash, -c, "sudo -u azureuser kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.28.2/manifests/calico.yaml" ]
+  - [ bash, -c, "/usr/local/bin/install-calico.sh" ]
   - [ bash, -c, "kubeadm token create --print-join-command >/home/azureuser/kubeadm_join.sh; chmod 600 /home/azureuser/kubeadm_join.sh; chown azureuser:azureuser /home/azureuser/kubeadm_join.sh" ]
