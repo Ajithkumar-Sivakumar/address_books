@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: test-run
+
+spec:
+  replicas: 3
+
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+
+  selector:
+    matchLabels:
+      app: test-run
+
+  template:
+    metadata:
+      labels:
+        app: test-run
+    spec:
+      containers:
+        - name: test-run-nginx
+          image: nginx:1.18.0
+          ports:
+            - containerPort: 80
