@@ -5,11 +5,11 @@ metadata:
   labels:
     app: address-book
 spec:
-  nodeName: kube-demo-master
-  tolerations:
-    - key: node-role.kubernetes.io/control-plane
-      operator: Exists
-      effect: NoSchedule
+  # nodeName: kube-demo-master
+  # tolerations:
+  #   - key: node-role.kubernetes.io/control-plane
+  #     operator: Exists
+  #     effect: NoSchedule
   initContainers:
     - name: db-ready-check
       image: postgres:17-alpine

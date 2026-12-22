@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+
+metadata:
+  name: test-run-rs
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: test-run
+
+  template:
+    metadata:
+      labels:
+        app: test-run
+    spec:
+      containers:
+        - name: test-run-nginx
+          image: nginx:1.18.0
+          ports:
+            - containerPort: 80
