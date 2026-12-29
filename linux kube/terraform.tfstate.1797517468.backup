@@ -1,0 +1,701 @@
+{
+  "version": 4,
+  "terraform_version": "1.5.7",
+  "serial": 126,
+  "lineage": "5eb3ae6b-1f90-8905-1070-098b3ad9c4bb",
+  "outputs": {
+    "cluster_name": {
+      "value": "kube-demo",
+      "type": "string"
+    },
+    "master_public_ip": {
+      "value": "20.115.31.143",
+      "type": "string"
+    },
+    "resource_group_name": {
+      "value": "kube-rg",
+      "type": "string"
+    },
+    "ssh_private_key_file": {
+      "value": "../kubernets/kube-demo.pem",
+      "type": "string",
+      "sensitive": true
+    },
+    "worker_public_ip": {
+      "value": "20.231.58.135",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "azurerm_linux_virtual_machine",
+      "name": "nodes",
+      "provider": "module.kube_demo.provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "index_key": "master",
+          "schema_version": 0,
+          "attributes": {
+            "additional_capabilities": [],
+            "admin_password": null,
+            "admin_ssh_key": [
+              {
+                "public_key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC2//D/1D0Tl7wz6+diS/qr2/r1rhXFjhNBafV4SzLpMIf/rr4H5m58G7drz0I5pvzEpblVtk7JCljlUkEOsxx///B9mVo6ZL1Ra5aC9l+qIG4VxFz2z9xExJdApxDXGHlEPlwqGwbCTSLKFcvhuen9lQONCQGZ1NyYyeyxfMiN0IYt+3Hd7+oRuMrkwqYU7EFGkwI+TwWPEmmRzv7jWGLU59f8tYD6S6jlziceSeJ+r02rCaVFr2lav7j/K+fQXVUXX/7JJ0xhIbwVVQoJDn/SDv/sqTn2h3sAMs2mEjXIAzCANkdR8irGuNUJEf4fls81cEKJfu5Q6jov2wQe859gK7IdjtG7UQF/3kPalWojkh0TtF1D1oDzZmG2KlznVfzHWXq2ExQovCm1svGoL2pCjNDcoa5XZtY3UHvdvNp4R83/SRNioLBjVLOXDUBiXEMtQ/t66LDU2cb0GvXey10BP0p7SyWyHgpTBdb33Ckp0pfqiVn12PUZ32Mzwuvld49Dm5pVGESBzJIwRhorYEpz2GBeoIgqoTBzRjLhO0xg9GkH42B1ZavOkAJZ+KAieCEw0jKN3nxAVC7GgslFcQERZGYmARa90vBij3V2Mk+NfBuVbrURytI0tTC8LiOKB2gYUXPz5OqBGRgZMeyV+4zYe7X5rSOulzJYtxGJ2CHGvQ==\n",
+                "username": "azureuser"
+              }
+            ],
+            "admin_username": "azureuser",
+            "allow_extension_operations": true,
+            "availability_set_id": "",
+            "boot_diagnostics": [],
+            "bypass_platform_safety_checks_on_user_schedule_enabled": false,
+            "capacity_reservation_group_id": "",
+            "computer_name": "kube-demo-master",
+            "custom_data": "I2Nsb3VkLWNvbmZpZwpwYWNrYWdlX3VwZGF0ZTogdHJ1ZQpwYWNrYWdlczoKICAtIGN1cmwKICAtIGFwdC10cmFuc3BvcnQtaHR0cHMKICAtIGNhLWNlcnRpZmljYXRlcwogIC0gZ251cGcKICAtIGdwZwpydW5jbWQ6CiAgLSBbIGJhc2gsIC1jLCAic3dhcG9mZiAtYTsgc2VkIC1yaSAnL1xccytzd2FwXFxzKy8gcy9eIz8vIy8nIC9ldGMvZnN0YWIiIF0KICAtIFsgYmFzaCwgLWMsICJjYXQgPi9ldGMvbW9kdWxlcy1sb2FkLmQva3ViZXJuZXRlcy5jb25mIDw8J0VPRidcbm92ZXJsYXlcbmJyX25ldGZpbHRlclxuRU9GXG5tb2Rwcm9iZSBvdmVybGF5XG5tb2Rwcm9iZSBicl9uZXRmaWx0ZXIiIF0KICAtIFsgYmFzaCwgLWMsICJjYXQgPi9ldGMvc3lzY3RsLmQvOTkta3ViZXJuZXRlcy5jb25mIDw8J0VPRidcbm5ldC5icmlkZ2UuYnJpZGdlLW5mLWNhbGwtaXB0YWJsZXMgPSAxXG5uZXQuYnJpZGdlLmJyaWRnZS1uZi1jYWxsLWlwNnRhYmxlcyA9IDFcbm5ldC5pcHY0LmlwX2ZvcndhcmQgPSAxXG5FT0ZcbnN5c2N0bCAtLXN5c3RlbSIgXQogIC0gWyBiYXNoLCAtYywgImluc3RhbGwgLW0gMDc1NSAtZCAvZXRjL2FwdC9rZXlyaW5nczsgY3VybCAtZnNTTCBodHRwczovL2Rvd25sb2FkLmRvY2tlci5jb20vbGludXgvdWJ1bnR1L2dwZyB8IGdwZyAtLWRlYXJtb3IgLW8gL2V0Yy9hcHQva2V5cmluZ3MvZG9ja2VyLmdwZzsgZWNobyAnZGViIFthcmNoPWFtZDY0IHNpZ25lZC1ieT0vZXRjL2FwdC9rZXlyaW5ncy9kb2NrZXIuZ3BnXSBodHRwczovL2Rvd25sb2FkLmRvY2tlci5jb20vbGludXgvdWJ1bnR1IGphbW15IHN0YWJsZScgPi9ldGMvYXB0L3NvdXJjZXMubGlzdC5kL2RvY2tlci5saXN0OyBhcHQtZ2V0IHVwZGF0ZTsgYXB0LWdldCBpbnN0YWxsIC15IGNvbnRhaW5lcmQuaW8iIF0KICAtIFsgYmFzaCwgLWMsICJta2RpciAtcCAvZXRjL2NvbnRhaW5lcmQ7IGNvbnRhaW5lcmQgY29uZmlnIGRlZmF1bHQgPi9ldGMvY29udGFpbmVyZC9jb25maWcudG9tbDsgc2VkIC1pICdzL1N5c3RlbWRDZ3JvdXAgPSBmYWxzZS9TeXN0ZW1kQ2dyb3VwID0gdHJ1ZS8nIC9ldGMvY29udGFpbmVyZC9jb25maWcudG9tbDsgc3lzdGVtY3RsIHJlc3RhcnQgY29udGFpbmVyZDsgc3lzdGVtY3RsIGVuYWJsZSBjb250YWluZXJkIiBdCiAgLSBbIGJhc2gsIC1jLCAibWtkaXIgLXAgL2V0Yy9hcHQva2V5cmluZ3M7IGN1cmwgLWZzU0wgaHR0cHM6Ly9wa2dzLms4cy5pby9jb3JlOi9zdGFibGU6L3YxLjMxL2RlYi9SZWxlYXNlLmtleSB8IGdwZyAtLWRlYXJtb3IgLW8gL2V0Yy9hcHQva2V5cmluZ3Mva3ViZXJuZXRlcy1hcHQta2V5cmluZy5ncGc7IGVjaG8gJ2RlYiBbc2lnbmVkLWJ5PS9ldGMvYXB0L2tleXJpbmdzL2t1YmVybmV0ZXMtYXB0LWtleXJpbmcuZ3BnXSBodHRwczovL3BrZ3MuazhzLmlvL2NvcmU6L3N0YWJsZTovdjEuMzEvZGViLyAvJyA+L2V0Yy9hcHQvc291cmNlcy5saXN0LmQva3ViZXJuZXRlcy5saXN0OyBhcHQtZ2V0IHVwZGF0ZTsgYXB0LWdldCBpbnN0YWxsIC15IGt1YmVsZXQga3ViZWFkbSBrdWJlY3RsOyBhcHQtbWFyayBob2xkIGt1YmVsZXQga3ViZWFkbSBrdWJlY3RsIiBdCiAgLSBbIGJhc2gsIC1jLCAia3ViZWFkbSBpbml0IC0tYXBpc2VydmVyLWFkdmVydGlzZS1hZGRyZXNzPTEwLjAuMS40IC0tcG9kLW5ldHdvcmstY2lkcj0xOTIuMTY4LjAuMC8xNiIgXQogIC0gWyBiYXNoLCAtYywgIm1rZGlyIC1wIC9ob21lL2F6dXJldXNlci8ua3ViZTsgY3AgL2V0Yy9rdWJlcm5ldGVzL2FkbWluLmNvbmYgL2hvbWUvYXp1cmV1c2VyLy5rdWJlL2NvbmZpZzsgY2hvd24gYXp1cmV1c2VyOmF6dXJldXNlciAvaG9tZS9henVyZXVzZXIvLmt1YmUvY29uZmlnIiBdCiAgLSBbIGJhc2gsIC1jLCAic3VkbyAtdSBhenVyZXVzZXIga3ViZWN0bCBhcHBseSAtZiBodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vcHJvamVjdGNhbGljby9jYWxpY28vdjMuMjguMi9tYW5pZmVzdHMvY2FsaWNvLnlhbWwiIF0KICAtIFsgYmFzaCwgLWMsICJrdWJlYWRtIHRva2VuIGNyZWF0ZSAtLXByaW50LWpvaW4tY29tbWFuZCA+L2hvbWUvYXp1cmV1c2VyL2t1YmVhZG1fam9pbi5zaDsgY2htb2QgNjAwIC9ob21lL2F6dXJldXNlci9rdWJlYWRtX2pvaW4uc2g7IGNob3duIGF6dXJldXNlcjphenVyZXVzZXIgL2hvbWUvYXp1cmV1c2VyL2t1YmVhZG1fam9pbi5zaCIgXQo=",
+            "dedicated_host_group_id": "",
+            "dedicated_host_id": "",
+            "disable_password_authentication": true,
+            "disk_controller_type": "SCSI",
+            "edge_zone": "",
+            "encryption_at_host_enabled": false,
+            "eviction_policy": "",
+            "extensions_time_budget": "PT1H30M",
+            "gallery_application": [],
+            "id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Compute/virtualMachines/kube-demo-master",
+            "identity": [],
+            "license_type": "",
+            "location": "eastus",
+            "max_bid_price": -1,
+            "name": "kube-demo-master",
+            "network_interface_ids": [
+              "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/networkInterfaces/kube-demo-master-nic"
+            ],
+            "os_disk": [
+              {
+                "caching": "ReadWrite",
+                "diff_disk_settings": [],
+                "disk_encryption_set_id": "",
+                "disk_size_gb": 30,
+                "id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Compute/disks/kube-demo-master_OsDisk_1_0d68f8743d6843378714dc21fc6fc3ce",
+                "name": "kube-demo-master_OsDisk_1_0d68f8743d6843378714dc21fc6fc3ce",
+                "secure_vm_disk_encryption_set_id": "",
+                "security_encryption_type": "",
+                "storage_account_type": "Standard_LRS",
+                "write_accelerator_enabled": false
+              }
+            ],
+            "os_image_notification": [],
+            "os_managed_disk_id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Compute/disks/kube-demo-master_OsDisk_1_0d68f8743d6843378714dc21fc6fc3ce",
+            "patch_assessment_mode": "ImageDefault",
+            "patch_mode": "ImageDefault",
+            "plan": [],
+            "platform_fault_domain": -1,
+            "priority": "Regular",
+            "private_ip_address": "10.0.1.4",
+            "private_ip_addresses": [
+              "10.0.1.4"
+            ],
+            "provision_vm_agent": true,
+            "proximity_placement_group_id": "",
+            "public_ip_address": "20.115.31.143",
+            "public_ip_addresses": [
+              "20.115.31.143"
+            ],
+            "reboot_setting": "",
+            "resource_group_name": "kube-rg",
+            "secret": [],
+            "secure_boot_enabled": false,
+            "size": "Standard_D2_v4",
+            "source_image_id": "",
+            "source_image_reference": [
+              {
+                "offer": "0001-com-ubuntu-server-jammy",
+                "publisher": "Canonical",
+                "sku": "22_04-lts-gen2",
+                "version": "latest"
+              }
+            ],
+            "tags": {
+              "cluster": "kube-demo",
+              "role": "master"
+            },
+            "termination_notification": null,
+            "timeouts": null,
+            "user_data": "",
+            "virtual_machine_id": "cc0c0b1d-1c1d-45e6-b52e-e923a48f815f",
+            "virtual_machine_scale_set_id": "",
+            "vm_agent_platform_updates_enabled": true,
+            "vtpm_enabled": false,
+            "zone": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoyNzAwMDAwMDAwMDAwLCJkZWxldGUiOjI3MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoyNzAwMDAwMDAwMDAwfX0="
+        },
+        {
+          "index_key": "worker",
+          "schema_version": 0,
+          "attributes": {
+            "additional_capabilities": [],
+            "admin_password": null,
+            "admin_ssh_key": [
+              {
+                "public_key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC2//D/1D0Tl7wz6+diS/qr2/r1rhXFjhNBafV4SzLpMIf/rr4H5m58G7drz0I5pvzEpblVtk7JCljlUkEOsxx///B9mVo6ZL1Ra5aC9l+qIG4VxFz2z9xExJdApxDXGHlEPlwqGwbCTSLKFcvhuen9lQONCQGZ1NyYyeyxfMiN0IYt+3Hd7+oRuMrkwqYU7EFGkwI+TwWPEmmRzv7jWGLU59f8tYD6S6jlziceSeJ+r02rCaVFr2lav7j/K+fQXVUXX/7JJ0xhIbwVVQoJDn/SDv/sqTn2h3sAMs2mEjXIAzCANkdR8irGuNUJEf4fls81cEKJfu5Q6jov2wQe859gK7IdjtG7UQF/3kPalWojkh0TtF1D1oDzZmG2KlznVfzHWXq2ExQovCm1svGoL2pCjNDcoa5XZtY3UHvdvNp4R83/SRNioLBjVLOXDUBiXEMtQ/t66LDU2cb0GvXey10BP0p7SyWyHgpTBdb33Ckp0pfqiVn12PUZ32Mzwuvld49Dm5pVGESBzJIwRhorYEpz2GBeoIgqoTBzRjLhO0xg9GkH42B1ZavOkAJZ+KAieCEw0jKN3nxAVC7GgslFcQERZGYmARa90vBij3V2Mk+NfBuVbrURytI0tTC8LiOKB2gYUXPz5OqBGRgZMeyV+4zYe7X5rSOulzJYtxGJ2CHGvQ==\n",
+                "username": "azureuser"
+              }
+            ],
+            "admin_username": "azureuser",
+            "allow_extension_operations": true,
+            "availability_set_id": "",
+            "boot_diagnostics": [],
+            "bypass_platform_safety_checks_on_user_schedule_enabled": false,
+            "capacity_reservation_group_id": "",
+            "computer_name": "kube-demo-worker",
+            "custom_data": "I2Nsb3VkLWNvbmZpZwpwYWNrYWdlX3VwZGF0ZTogdHJ1ZQpwYWNrYWdlczoKICAtIGN1cmwKICAtIGFwdC10cmFuc3BvcnQtaHR0cHMKICAtIGNhLWNlcnRpZmljYXRlcwogIC0gZ251cGcKICAtIGdwZwpydW5jbWQ6CiAgLSBbIGJhc2gsIC1jLCAic3dhcG9mZiAtYTsgc2VkIC1yaSAnL1xccytzd2FwXFxzKy8gcy9eIz8vIy8nIC9ldGMvZnN0YWIiIF0KICAtIFsgYmFzaCwgLWMsICJjYXQgPi9ldGMvbW9kdWxlcy1sb2FkLmQva3ViZXJuZXRlcy5jb25mIDw8J0VPRidcbm92ZXJsYXlcbmJyX25ldGZpbHRlclxuRU9GXG5tb2Rwcm9iZSBvdmVybGF5XG5tb2Rwcm9iZSBicl9uZXRmaWx0ZXIiIF0KICAtIFsgYmFzaCwgLWMsICJjYXQgPi9ldGMvc3lzY3RsLmQvOTkta3ViZXJuZXRlcy5jb25mIDw8J0VPRidcbm5ldC5icmlkZ2UuYnJpZGdlLW5mLWNhbGwtaXB0YWJsZXMgPSAxXG5uZXQuYnJpZGdlLmJyaWRnZS1uZi1jYWxsLWlwNnRhYmxlcyA9IDFcbm5ldC5pcHY0LmlwX2ZvcndhcmQgPSAxXG5FT0ZcbnN5c2N0bCAtLXN5c3RlbSIgXQogIC0gWyBiYXNoLCAtYywgImluc3RhbGwgLW0gMDc1NSAtZCAvZXRjL2FwdC9rZXlyaW5nczsgY3VybCAtZnNTTCBodHRwczovL2Rvd25sb2FkLmRvY2tlci5jb20vbGludXgvdWJ1bnR1L2dwZyB8IGdwZyAtLWRlYXJtb3IgLW8gL2V0Yy9hcHQva2V5cmluZ3MvZG9ja2VyLmdwZzsgZWNobyAnZGViIFthcmNoPWFtZDY0IHNpZ25lZC1ieT0vZXRjL2FwdC9rZXlyaW5ncy9kb2NrZXIuZ3BnXSBodHRwczovL2Rvd25sb2FkLmRvY2tlci5jb20vbGludXgvdWJ1bnR1IGphbW15IHN0YWJsZScgPi9ldGMvYXB0L3NvdXJjZXMubGlzdC5kL2RvY2tlci5saXN0OyBhcHQtZ2V0IHVwZGF0ZTsgYXB0LWdldCBpbnN0YWxsIC15IGNvbnRhaW5lcmQuaW8iIF0KICAtIFsgYmFzaCwgLWMsICJta2RpciAtcCAvZXRjL2NvbnRhaW5lcmQ7IGNvbnRhaW5lcmQgY29uZmlnIGRlZmF1bHQgPi9ldGMvY29udGFpbmVyZC9jb25maWcudG9tbDsgc2VkIC1pICdzL1N5c3RlbWRDZ3JvdXAgPSBmYWxzZS9TeXN0ZW1kQ2dyb3VwID0gdHJ1ZS8nIC9ldGMvY29udGFpbmVyZC9jb25maWcudG9tbDsgc3lzdGVtY3RsIHJlc3RhcnQgY29udGFpbmVyZDsgc3lzdGVtY3RsIGVuYWJsZSBjb250YWluZXJkIiBdCiAgLSBbIGJhc2gsIC1jLCAibWtkaXIgLXAgL2V0Yy9hcHQva2V5cmluZ3M7IGN1cmwgLWZzU0wgaHR0cHM6Ly9wa2dzLms4cy5pby9jb3JlOi9zdGFibGU6L3YxLjMxL2RlYi9SZWxlYXNlLmtleSB8IGdwZyAtLWRlYXJtb3IgLW8gL2V0Yy9hcHQva2V5cmluZ3Mva3ViZXJuZXRlcy1hcHQta2V5cmluZy5ncGc7IGVjaG8gJ2RlYiBbc2lnbmVkLWJ5PS9ldGMvYXB0L2tleXJpbmdzL2t1YmVybmV0ZXMtYXB0LWtleXJpbmcuZ3BnXSBodHRwczovL3BrZ3MuazhzLmlvL2NvcmU6L3N0YWJsZTovdjEuMzEvZGViLyAvJyA+L2V0Yy9hcHQvc291cmNlcy5saXN0LmQva3ViZXJuZXRlcy5saXN0OyBhcHQtZ2V0IHVwZGF0ZTsgYXB0LWdldCBpbnN0YWxsIC15IGt1YmVsZXQga3ViZWFkbSBrdWJlY3RsOyBhcHQtbWFyayBob2xkIGt1YmVsZXQga3ViZWFkbSBrdWJlY3RsIiBdCiAgLSBbIGJhc2gsIC1jLCAiZWNobyAnV29ya2VyIGlzIHJlYWR5LiBKb2luIGl0IG1hbnVhbGx5IG9yIHVzZSB0aGUgam9pbiBjb21tYW5kOiBrdWJlYWRtIHRva2VuIGNyZWF0ZSAtLXByaW50LWpvaW4tY29tbWFuZCcgPi92YXIvbG9nL2t1YmUtd29ya2VyLXJlYWR5LmxvZyIgXQo=",
+            "dedicated_host_group_id": "",
+            "dedicated_host_id": "",
+            "disable_password_authentication": true,
+            "disk_controller_type": "SCSI",
+            "edge_zone": "",
+            "encryption_at_host_enabled": false,
+            "eviction_policy": "",
+            "extensions_time_budget": "PT1H30M",
+            "gallery_application": [],
+            "id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Compute/virtualMachines/kube-demo-worker",
+            "identity": [],
+            "license_type": "",
+            "location": "eastus",
+            "max_bid_price": -1,
+            "name": "kube-demo-worker",
+            "network_interface_ids": [
+              "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/networkInterfaces/kube-demo-worker-nic"
+            ],
+            "os_disk": [
+              {
+                "caching": "ReadWrite",
+                "diff_disk_settings": [],
+                "disk_encryption_set_id": "",
+                "disk_size_gb": 30,
+                "id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Compute/disks/kube-demo-worker_OsDisk_1_d03e16f842a647a39ccd8eca0ad876e7",
+                "name": "kube-demo-worker_OsDisk_1_d03e16f842a647a39ccd8eca0ad876e7",
+                "secure_vm_disk_encryption_set_id": "",
+                "security_encryption_type": "",
+                "storage_account_type": "Standard_LRS",
+                "write_accelerator_enabled": false
+              }
+            ],
+            "os_image_notification": [],
+            "os_managed_disk_id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Compute/disks/kube-demo-worker_OsDisk_1_d03e16f842a647a39ccd8eca0ad876e7",
+            "patch_assessment_mode": "ImageDefault",
+            "patch_mode": "ImageDefault",
+            "plan": [],
+            "platform_fault_domain": -1,
+            "priority": "Regular",
+            "private_ip_address": "10.0.1.5",
+            "private_ip_addresses": [
+              "10.0.1.5"
+            ],
+            "provision_vm_agent": true,
+            "proximity_placement_group_id": "",
+            "public_ip_address": "20.231.58.135",
+            "public_ip_addresses": [
+              "20.231.58.135"
+            ],
+            "reboot_setting": "",
+            "resource_group_name": "kube-rg",
+            "secret": [],
+            "secure_boot_enabled": false,
+            "size": "Standard_D2_v4",
+            "source_image_id": "",
+            "source_image_reference": [
+              {
+                "offer": "0001-com-ubuntu-server-jammy",
+                "publisher": "Canonical",
+                "sku": "22_04-lts-gen2",
+                "version": "latest"
+              }
+            ],
+            "tags": {
+              "cluster": "kube-demo",
+              "role": "worker"
+            },
+            "termination_notification": null,
+            "timeouts": null,
+            "user_data": "",
+            "virtual_machine_id": "3c33a9d9-fc2b-4be9-8606-40680fbda917",
+            "virtual_machine_scale_set_id": "",
+            "vm_agent_platform_updates_enabled": true,
+            "vtpm_enabled": false,
+            "zone": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoyNzAwMDAwMDAwMDAwLCJkZWxldGUiOjI3MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoyNzAwMDAwMDAwMDAwfX0="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "azurerm_network_interface",
+      "name": "nodes",
+      "provider": "module.kube_demo.provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "index_key": "master",
+          "schema_version": 0,
+          "attributes": {
+            "accelerated_networking_enabled": false,
+            "applied_dns_servers": [],
+            "auxiliary_mode": "",
+            "auxiliary_sku": "",
+            "dns_servers": null,
+            "edge_zone": "",
+            "id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/networkInterfaces/kube-demo-master-nic",
+            "internal_dns_name_label": "",
+            "internal_domain_name_suffix": "m4bvyrfkchce1mgqevs3s0lgog.bx.internal.cloudapp.net",
+            "ip_configuration": [
+              {
+                "gateway_load_balancer_frontend_ip_configuration_id": "",
+                "name": "primary",
+                "primary": true,
+                "private_ip_address": "10.0.1.4",
+                "private_ip_address_allocation": "Static",
+                "private_ip_address_version": "IPv4",
+                "public_ip_address_id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/publicIPAddresses/kube-demo-master-pip",
+                "subnet_id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/virtualNetworks/kube-demo-vnet/subnets/kube-demo-subnet"
+              }
+            ],
+            "ip_forwarding_enabled": false,
+            "location": "eastus",
+            "mac_address": "",
+            "name": "kube-demo-master-nic",
+            "private_ip_address": "10.0.1.4",
+            "private_ip_addresses": [
+              "10.0.1.4"
+            ],
+            "resource_group_name": "kube-rg",
+            "tags": null,
+            "timeouts": null,
+            "virtual_machine_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "module.kube_demo.azurerm_public_ip.nodes",
+            "module.kube_demo.azurerm_resource_group.kube",
+            "module.kube_demo.azurerm_subnet.kube",
+            "module.kube_demo.azurerm_virtual_network.kube"
+          ]
+        },
+        {
+          "index_key": "worker",
+          "schema_version": 0,
+          "attributes": {
+            "accelerated_networking_enabled": false,
+            "applied_dns_servers": [],
+            "auxiliary_mode": "",
+            "auxiliary_sku": "",
+            "dns_servers": null,
+            "edge_zone": "",
+            "id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/networkInterfaces/kube-demo-worker-nic",
+            "internal_dns_name_label": "",
+            "internal_domain_name_suffix": "m4bvyrfkchce1mgqevs3s0lgog.bx.internal.cloudapp.net",
+            "ip_configuration": [
+              {
+                "gateway_load_balancer_frontend_ip_configuration_id": "",
+                "name": "primary",
+                "primary": true,
+                "private_ip_address": "10.0.1.5",
+                "private_ip_address_allocation": "Static",
+                "private_ip_address_version": "IPv4",
+                "public_ip_address_id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/publicIPAddresses/kube-demo-worker-pip",
+                "subnet_id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/virtualNetworks/kube-demo-vnet/subnets/kube-demo-subnet"
+              }
+            ],
+            "ip_forwarding_enabled": false,
+            "location": "eastus",
+            "mac_address": "",
+            "name": "kube-demo-worker-nic",
+            "private_ip_address": "10.0.1.5",
+            "private_ip_addresses": [
+              "10.0.1.5"
+            ],
+            "resource_group_name": "kube-rg",
+            "tags": null,
+            "timeouts": null,
+            "virtual_machine_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "module.kube_demo.azurerm_public_ip.nodes",
+            "module.kube_demo.azurerm_resource_group.kube",
+            "module.kube_demo.azurerm_subnet.kube",
+            "module.kube_demo.azurerm_virtual_network.kube"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "azurerm_network_interface_security_group_association",
+      "name": "nodes",
+      "provider": "module.kube_demo.provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "index_key": "master",
+          "schema_version": 0,
+          "attributes": {
+            "id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/networkInterfaces/kube-demo-master-nic|/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/networkSecurityGroups/kube-demo-nsg",
+            "network_interface_id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/networkInterfaces/kube-demo-master-nic",
+            "network_security_group_id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/networkSecurityGroups/kube-demo-nsg",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMH19"
+        }
+      ]
+    },
+    {
+      "module": "module.kube_demo",
+      "mode": "managed",
+      "type": "azurerm_network_interface_security_group_association",
+      "name": "nodes",
+      "provider": "module.kube_demo.provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "index_key": "worker",
+          "schema_version": 0,
+          "attributes": {
+            "id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/networkInterfaces/kube-demo-worker-nic|/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/networkSecurityGroups/kube-demo-nsg",
+            "network_interface_id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/networkInterfaces/kube-demo-worker-nic",
+            "network_security_group_id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/networkSecurityGroups/kube-demo-nsg",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMH19"
+        }
+      ]
+    },
+    {
+      "module": "module.kube_demo",
+      "mode": "managed",
+      "type": "azurerm_network_security_group",
+      "name": "kube",
+      "provider": "module.kube_demo.provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/networkSecurityGroups/kube-demo-nsg",
+            "location": "eastus",
+            "name": "kube-demo-nsg",
+            "resource_group_name": "kube-rg",
+            "security_rule": [
+              {
+                "access": "Allow",
+                "description": "",
+                "destination_address_prefix": "*",
+                "destination_address_prefixes": [],
+                "destination_application_security_group_ids": [],
+                "destination_port_range": "22",
+                "destination_port_ranges": [],
+                "direction": "Inbound",
+                "name": "SSH",
+                "priority": 100,
+                "protocol": "Tcp",
+                "source_address_prefix": "49.37.216.84/32",
+                "source_address_prefixes": [],
+                "source_application_security_group_ids": [],
+                "source_port_range": "*",
+                "source_port_ranges": []
+              },
+              {
+                "access": "Allow",
+                "description": "",
+                "destination_address_prefix": "*",
+                "destination_address_prefixes": [],
+                "destination_application_security_group_ids": [],
+                "destination_port_range": "30000-32767",
+                "destination_port_ranges": [],
+                "direction": "Inbound",
+                "name": "NodePorts",
+                "priority": 120,
+                "protocol": "Tcp",
+                "source_address_prefix": "*",
+                "source_address_prefixes": [],
+                "source_application_security_group_ids": [],
+                "source_port_range": "*",
+                "source_port_ranges": []
+              },
+              {
+                "access": "Allow",
+                "description": "",
+                "destination_address_prefix": "*",
+                "destination_address_prefixes": [],
+                "destination_application_security_group_ids": [],
+                "destination_port_range": "6443",
+                "destination_port_ranges": [],
+                "direction": "Inbound",
+                "name": "KubernetesAPI",
+                "priority": 110,
+                "protocol": "Tcp",
+                "source_address_prefix": "49.37.216.84/32",
+                "source_address_prefixes": [],
+                "source_application_security_group_ids": [],
+                "source_port_range": "*",
+                "source_port_ranges": []
+              }
+            ],
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "module.kube_demo.azurerm_resource_group.kube"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.kube_demo",
+      "mode": "managed",
+      "type": "azurerm_public_ip",
+      "name": "nodes",
+      "provider": "module.kube_demo.provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "index_key": "master",
+          "schema_version": 0,
+          "attributes": {
+            "allocation_method": "Static",
+            "ddos_protection_mode": "VirtualNetworkInherited",
+            "ddos_protection_plan_id": null,
+            "domain_name_label": "",
+            "domain_name_label_scope": "",
+            "edge_zone": "",
+            "fqdn": "",
+            "id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/publicIPAddresses/kube-demo-master-pip",
+            "idle_timeout_in_minutes": 4,
+            "ip_address": "20.115.31.143",
+            "ip_tags": null,
+            "ip_version": "IPv4",
+            "location": "eastus",
+            "name": "kube-demo-master-pip",
+            "public_ip_prefix_id": null,
+            "resource_group_name": "kube-rg",
+            "reverse_fqdn": "",
+            "sku": "Standard",
+            "sku_tier": "Regional",
+            "tags": null,
+            "timeouts": null,
+            "zones": null
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "module.kube_demo.azurerm_resource_group.kube"
+          ]
+        },
+        {
+          "index_key": "worker",
+          "schema_version": 0,
+          "attributes": {
+            "allocation_method": "Static",
+            "ddos_protection_mode": "VirtualNetworkInherited",
+            "ddos_protection_plan_id": null,
+            "domain_name_label": "",
+            "domain_name_label_scope": "",
+            "edge_zone": "",
+            "fqdn": "",
+            "id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/publicIPAddresses/kube-demo-worker-pip",
+            "idle_timeout_in_minutes": 4,
+            "ip_address": "20.231.58.135",
+            "ip_tags": null,
+            "ip_version": "IPv4",
+            "location": "eastus",
+            "name": "kube-demo-worker-pip",
+            "public_ip_prefix_id": null,
+            "resource_group_name": "kube-rg",
+            "reverse_fqdn": "",
+            "sku": "Standard",
+            "sku_tier": "Regional",
+            "tags": null,
+            "timeouts": null,
+            "zones": null
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "module.kube_demo.azurerm_resource_group.kube"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.kube_demo",
+      "mode": "managed",
+      "type": "azurerm_resource_group",
+      "name": "kube",
+      "provider": "module.kube_demo.provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg",
+            "location": "eastus",
+            "managed_by": "",
+            "name": "kube-rg",
+            "tags": {
+              "cluster": "kube-demo",
+              "environment": "teaching"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo1NDAwMDAwMDAwMDAwLCJkZWxldGUiOjU0MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjo1NDAwMDAwMDAwMDAwfX0="
+        }
+      ]
+    },
+    {
+      "module": "module.kube_demo",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "kube",
+      "provider": "module.kube_demo.provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "address_prefixes": [
+              "10.0.1.0/24"
+            ],
+            "default_outbound_access_enabled": true,
+            "delegation": [],
+            "id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/virtualNetworks/kube-demo-vnet/subnets/kube-demo-subnet",
+            "ip_address_pool": [],
+            "name": "kube-demo-subnet",
+            "private_endpoint_network_policies": "Disabled",
+            "private_link_service_network_policies_enabled": true,
+            "resource_group_name": "kube-rg",
+            "service_endpoint_policy_ids": null,
+            "service_endpoints": null,
+            "sharing_scope": "",
+            "timeouts": null,
+            "virtual_network_name": "kube-demo-vnet"
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "module.kube_demo.azurerm_resource_group.kube",
+            "module.kube_demo.azurerm_virtual_network.kube"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.kube_demo",
+      "mode": "managed",
+      "type": "azurerm_virtual_network",
+      "name": "kube",
+      "provider": "module.kube_demo.provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "address_space": [
+              "10.0.0.0/16"
+            ],
+            "bgp_community": "",
+            "ddos_protection_plan": [],
+            "dns_servers": [],
+            "edge_zone": "",
+            "encryption": [],
+            "flow_timeout_in_minutes": 0,
+            "guid": "445c8367-11aa-4dc4-b0d0-2565d9696676",
+            "id": "/subscriptions/c9a49954-d375-4b0c-a9ca-a0079d3edd4c/resourceGroups/kube-rg/providers/Microsoft.Network/virtualNetworks/kube-demo-vnet",
+            "ip_address_pool": [],
+            "location": "eastus",
+            "name": "kube-demo-vnet",
+            "private_endpoint_vnet_policies": "Disabled",
+            "resource_group_name": "kube-rg",
+            "subnet": [],
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "module.kube_demo.azurerm_resource_group.kube"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.kube_demo",
+      "mode": "managed",
+      "type": "local_sensitive_file",
+      "name": "private_key",
+      "provider": "provider[\"registry.terraform.io/hashicorp/local\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "content": "-----BEGIN RSA PRIVATE KEY-----\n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\n-----END RSA PRIVATE KEY-----\n",
+            "content_base64": null,
+            "content_base64sha256": "yHUtK+eqMW+z5Kg9XjC5nVvo1rmRnuizEZtDMDX2i7U=",
+            "content_base64sha512": "tNReI04hDTLyA8WcLbh+XewJ7dcGosxIBgtifLczP5neuuv2MM7UqCYjgnnv+DJ/xsKwR7K7RJTEgYOiqCzqxw==",
+            "content_md5": "19dae2ba273bd0629de79ba4d6ee5411",
+            "content_sha1": "2f02a23aafe20a44a669c9c9882d9461c4ea7d35",
+            "content_sha256": "c8752d2be7aa316fb3e4a83d5e30b99d5be8d6b9919ee8b3119b433035f68bb5",
+            "content_sha512": "b4d45e234e210d32f203c59c2db87e5dec09edd706a2cc48060b627cb7333f99debaebf630ced4a826238279eff8327fc6c2b047b2bb4494c48183a2a82ceac7",
+            "directory_permission": "0700",
+            "file_permission": "0600",
+            "filename": "../kubernets/kube-demo.pem",
+            "id": "2f02a23aafe20a44a669c9c9882d9461c4ea7d35",
+            "source": null
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "content"
+              }
+            ]
+          ],
+          "dependencies": [
+            "module.kube_demo.tls_private_key.ssh"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.kube_demo",
+      "mode": "managed",
+      "type": "tls_private_key",
+      "name": "ssh",
+      "provider": "provider[\"registry.terraform.io/hashicorp/tls\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "algorithm": "RSA",
+            "ecdsa_curve": "P224",
+            "id": "d6590dcd9d0627330a00a4f1aa30c9974aa23842",
+            "private_key_openssh": "-----BEGIN OPENSSH PRIVATE KEY-----\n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\n-----END OPENSSH PRIVATE KEY-----\n",
+            "private_key_pem": "-----BEGIN RSA PRIVATE KEY-----\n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\n-----END RSA PRIVATE KEY-----\n",
+            "private_key_pem_pkcs8": "-----BEGIN PRIVATE KEY-----\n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\nWyq55YP4vQwZZ2Ddvv8jA/6AuhAg\n-----END PRIVATE KEY-----\n",
+            "public_key_fingerprint_md5": "00:cd:0d:31:0c:d7:02:ac:18:64:12:bb:27:97:4c:d2",
+            "public_key_fingerprint_sha256": "SHA256:3eo9QLcAWOeRpDXBgoE9hka0nzUzeRIvIJqIsnLRpiI",
+            "public_key_openssh": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC2//D/1D0Tl7wz6+diS/qr2/r1rhXFjhNBafV4SzLpMIf/rr4H5m58G7drz0I5pvzEpblVtk7JCljlUkEOsxx///B9mVo6ZL1Ra5aC9l+qIG4VxFz2z9xExJdApxDXGHlEPlwqGwbCTSLKFcvhuen9lQONCQGZ1NyYyeyxfMiN0IYt+3Hd7+oRuMrkwqYU7EFGkwI+TwWPEmmRzv7jWGLU59f8tYD6S6jlziceSeJ+r02rCaVFr2lav7j/K+fQXVUXX/7JJ0xhIbwVVQoJDn/SDv/sqTn2h3sAMs2mEjXIAzCANkdR8irGuNUJEf4fls81cEKJfu5Q6jov2wQe859gK7IdjtG7UQF/3kPalWojkh0TtF1D1oDzZmG2KlznVfzHWXq2ExQovCm1svGoL2pCjNDcoa5XZtY3UHvdvNp4R83/SRNioLBjVLOXDUBiXEMtQ/t66LDU2cb0GvXey10BP0p7SyWyHgpTBdb33Ckp0pfqiVn12PUZ32Mzwuvld49Dm5pVGESBzJIwRhorYEpz2GBeoIgqoTBzRjLhO0xg9GkH42B1ZavOkAJZ+KAieCEw0jKN3nxAVC7GgslFcQERZGYmARa90vBij3V2Mk+NfBuVbrURytI0tTC8LiOKB2gYUXPz5OqBGRgZMeyV+4zYe7X5rSOulzJYtxGJ2CHGvQ==\n",
+            "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAtv/w/9Q9E5e8M+vnYkv6\nq9v69a4VxY4TQWn1eEsy6TCH/66+B+ZufBu3a89COab8xKW5VbZOyQpY5VJBDrMc\nf//wfZlaOmS9UWuWgvZfqiBuFcRc9s/cRMSXQKcQ1xh5RD5cKhsGwk0iyhXL4bnp\n/ZUDjQkBmdTcmMnssXzIjdCGLftx3e/qEbjK5MKmFOxBRpMCPk8FjxJpkc7+41hi\n1OfX/LWA+kuo5c4nHknifq9NqwmlRa9pWr+4/yvn0F1VF1/+ySdMYSG8FVUKCQ5/\n0g7/7Kk59od7ADLNphI1yAMwgDZHUfIqxrjVCRH+H5bPNXBCiX7uUOo6L9sEHvOf\nYCuyHY7Ru1EBf95D2pVqI5IdE7RdQ9aA82Zhtipc51X8x1l6thMUKLwptbLxqC9q\nQozQ3KGuV2bWN1B73bzaeEfN/0kTYqCwY1Szlw1AYlxDLUP7euiw1NnG9Br13std\nAT9Ke0slsh4KUwXW99wpKdKX6olZ9dj1Gd9jM8Lr5XePQ5uaVRhEgcySMEYaK2BK\nc9hgXqCIKqEwc0Yy4TtMYPRpB+NgdWWrzpACWfigInghMNIyjd58QFQuxoLJRXEB\nEWRmJgEWvdLwYo91djJPjXwblW61EcrSNLUwvC4jigdoGFFz8+TqgRkYGTHslfuM\n2Hu1+a0jrpcyWLcRidghxr0CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+            "rsa_bits": 4096
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}
