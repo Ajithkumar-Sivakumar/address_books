@@ -32,7 +32,7 @@ spec:
       containers:
         - name: address-book
           image: ajithkumar13/address-book:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 8080

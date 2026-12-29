@@ -24,6 +24,6 @@ spec:
     spec:
       containers:
         - name: test-run-nginx
-          image: nginx:1.18.0
+          image: nginx:1.28.3
           ports:
             - containerPort: 80
