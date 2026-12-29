@@ -1,4 +1,8 @@
 target/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.pem
 .env
 .idea/
 .vscode/
